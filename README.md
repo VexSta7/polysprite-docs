@@ -118,14 +118,29 @@ Every export generates a clean, transparent asset bundle ready for **Godot**, **
 **Q: Is PolySprite Studio open-source or MIT-licensed?**  
 No. Only the documentation and configuration snippets in this repository are under the MIT License. The PolySprite Studio desktop application is proprietary commercial software (with a free demo available on itch.io).
 
-**Q: Does PolySprite require cloud GPUs, API credits, or a monthly subscription?**  
-No. PolySprite Studio runs 100% locally on macOS and Windows as a one-time purchase. You can iterate and export unlimited animations without credit limits. (If you connect an external LLM client via MCP, your own AI client handles LLM inference.)
+**Q: Why don't PolySprite animations flicker or warp like 2D AI image generators?**  
+Standard 2D image generators synthesize each frame independently, causing outfits, proportions, and weapons to morph. PolySprite builds a true 3D hierarchical rig with skeletal keyframes and rasterizes every frame and direction from 3D geometry.
 
-**Q: Can I use exported sprites in commercial games?**  
-Yes. All exported spritesheets, normal maps, and animations are 100% royalty-free for commercial and indie games with no mandatory attribution.
+**Q: Does PolySprite require cloud GPUs, API credits, or a monthly subscription?**  
+No. PolySprite Studio runs 100% locally on macOS and Windows as a one-time purchase. You can iterate and export unlimited animations without credit limits. (When using MCP, your own AI editor/client handles LLM inference.)
+
+**Q: Which AI clients and models work best with PolySprite MCP?**  
+PolySprite works with **Cursor, Claude Desktop, Antigravity, Codex, and VS Code** via `--mcp-stdio`. Because generating `.psprite` scenes involves 3D spatial reasoning (parent-child pivots and relative coordinates), capable reasoning models are recommended for best results.
+
+**Q: Can I edit or clean up the generated pixel art manually?**  
+Yes. PolySprite includes a built-in **Pixel Canvas** where you can inspect every frame, toggle layer visibility, recolor, and draw pixel-by-pixel with Pixel-Perfect mode (removing L-corners/double pixels).
 
 **Q: How do the normal maps work in Godot and Unity?**  
 PolySprite renders 3D surface normals into camera space (`_normal_sheet.png`) matching the exact pixel layout of `_sheet.png`. Drop both into Godot's `CanvasTexture` (`PointLight2D`) or Unity's `2D Lit Sprite` shader for real-time dynamic 2D lighting.
+
+**Q: Can I try PolySprite before purchasing?**  
+Yes! A **Free Demo** is available on itch.io: https://polysprite.itch.io/polysprite-free-demo
+
+**Q: Can I use exported sprites in commercial games?**  
+Yes. All exported spritesheets, normal maps, and animations are 100% royalty-free for commercial and indie games (Steam, itch.io, mobile, consoles) with no mandatory attribution.
+
+**Q: What operating systems are supported?**  
+PolySprite Studio is available as a standalone desktop application for **macOS** and **Windows** (no Blender or external 3D tools required).
 
 ---
 
@@ -146,8 +161,18 @@ PolySprite renders 3D surface normals into camera space (`_normal_sheet.png`) ma
 - **2D動的ライティング対応の法線マップ同時出力**: `_sheet.png` とピクセル単位で一致した `_normal_sheet.png` を自動生成し、Godot（`CanvasTexture`）や Unity（`2D Lit Sprites`）ですぐに動的光源を適用できます。
 - **買い切り＆完全ローカル動作**: 月額サブスクや生成クレジット制限なしで、何度でも試作・出力が可能です。出力アセットは商用ゲームでロイヤリティフリーで利用できます。
 
-> **ライセンスに関するご注意:**  
-> このGitHubリポジトリ上のドキュメント・MCP設定例等は **MITライセンス** ですが、**PolySprite Studio アプリ本体はMITライセンス（オープンソース）ではなく、itch.io で配布されている商用プロプライエタリソフトウェア** です（無料体験版あり）。アプリ本体の利用条件は製品同梱の `LICENSE.txt` に準拠します。なお、アプリから出力されたスプライトシート等のアセットは商用利用を含め完全ロイヤリティフリーです。
+### よくある質問 (Q&A)
+
+- **Q. アプリ本体もMITライセンス（オープンソース）ですか？**  
+  いいえ。このGitHubリポジトリ上のドキュメント・MCP設定例等は **MITライセンス** ですが、**PolySprite Studio アプリ本体はMITライセンスではなく、itch.io で配布されている商用プロプライエタリソフトウェア** です。アプリ本体の利用条件は製品同梱の `LICENSE.txt` に準拠します。
+- **Q. なぜ他のAIドット絵生成のようにフレームがチラつかないのですか？**  
+  1コマずつ2D画像を生成するのではなく、親子階層を持つローポリ3Dモデルと骨格キーフレームから全方向・全フレームをレンダリングしているため、シルエットや武器の大きさが100%一致します。
+- **Q. 生成後にドット単位で手直しできますか？**  
+  はい。内蔵のピクセルキャンバスで各フレームを確認しながら、1ピクセル単位の加筆・修正（ピクセルパーフェクト描画対応）やレイヤー表示切替が可能です。
+- **Q. 購入前に試せますか？**  
+  はい。itch.io にて[無料体験版（Free Demo）](https://polysprite.itch.io/polysprite-free-demo)を公開しています。
+- **Q. 出力したスプライトシートは商用ゲームに使えますか？**  
+  はい。Steam・itch.io・スマホアプリ等の商用プロジェクトで、ロイヤリティフリーかつクレジット表記不要で自由にご利用いただけます。
 
 - **製品版 (itch.io):** https://polysprite.itch.io/polysprite
 - **無料体験版 (Free Demo):** https://polysprite.itch.io/polysprite-free-demo
