@@ -2,10 +2,11 @@
 
 **Generate consistent, flicker-free pixel art character animations and 2D normal maps directly from your AI coding IDE — 100% locally, with zero subscriptions.**
 
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-blue)](#download--links)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-blue)](#quick-links)
 [![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-purple)](#mcp-integration-cursor--claude--antigravity--codex)
 [![Engines](https://img.shields.io/badge/Engines-Godot%20%7C%20Unity%20%7C%202D-green)](#engine-ready-export-format)
-[![License: MIT](https://img.shields.io/badge/Docs%20License-MIT-yellow.svg)](LICENSE)
+[![Repo License: MIT](https://img.shields.io/badge/Repo%20Docs-MIT%20License-yellow.svg)](#license)
+[![App: Proprietary](https://img.shields.io/badge/App%20Binary-Proprietary%20(Commercial)-lightgrey)](#license)
 
 > **PolySprite Studio** is a local-first desktop application that bridges procedural low-poly 3D modeling, hierarchical skeletal animation, and pixel-perfect rasterization. Built for solo indie game developers, it connects to **Cursor, Claude Desktop, Antigravity, Codex, and VS Code** via the **Model Context Protocol (MCP)** so you can generate game-ready spritesheets without ever leaving your code editor.
 
@@ -17,7 +18,8 @@
 - **Free Demo:** https://polysprite.itch.io/polysprite-free-demo
 - **X (Twitter):** [@PolySpriteLab](https://x.com/PolySpriteLab)
 
-*(Note: This public repository hosts the official documentation, MCP setup guide, and technical overview for PolySprite Studio under the MIT License. Pre-built desktop binaries for macOS and Windows are distributed via itch.io.)*
+> **Important Notice on Licensing:**  
+> This GitHub repository contains only the public documentation, MCP configuration examples, and technical overview (licensed under the **MIT License**). **PolySprite Studio itself is proprietary commercial software (not open-source / not MIT-licensed)** and is distributed as pre-built macOS and Windows binaries via [itch.io](https://polysprite.itch.io/polysprite). See the [License](#license) section for details.
 
 ---
 
@@ -38,7 +40,7 @@ AI coding assistants make writing gameplay logic 10x faster, yet pixel-art chara
 | **Multi-Directional Angles** | **Automatic (4 / 8 directions)** | Inconsistent | Very Slow |
 | **2D Normal Maps (`_normal_sheet.png`)** | **Included Automatically** | Not Supported | Manual |
 | **IDE / AI Agent Integration (MCP)** | **Native (`--mcp-stdio`)** | None | None |
-| **Pricing & Runtime** | **100% Local / One-Time** | Cloud Subscriptions / Credits | Manual |
+| **Pricing & Runtime** | **100% Local / One-Time Purchase** | Cloud Subscriptions / Credits | Manual |
 
 ---
 
@@ -113,14 +115,25 @@ Every export generates a clean, transparent asset bundle ready for **Godot**, **
 
 ## Frequently Asked Questions (FAQ)
 
+**Q: Is PolySprite Studio open-source or MIT-licensed?**  
+No. Only the documentation and configuration snippets in this repository are under the MIT License. The PolySprite Studio desktop application is proprietary commercial software (with a free demo available on itch.io).
+
 **Q: Does PolySprite require cloud GPUs, API credits, or a monthly subscription?**  
-No. PolySprite Studio runs 100% locally on macOS and Windows. You can iterate and export unlimited animations without credit limits. (If you connect an external LLM client via MCP, your own AI client handles LLM inference.)
+No. PolySprite Studio runs 100% locally on macOS and Windows as a one-time purchase. You can iterate and export unlimited animations without credit limits. (If you connect an external LLM client via MCP, your own AI client handles LLM inference.)
 
 **Q: Can I use exported sprites in commercial games?**  
 Yes. All exported spritesheets, normal maps, and animations are 100% royalty-free for commercial and indie games with no mandatory attribution.
 
 **Q: How do the normal maps work in Godot and Unity?**  
 PolySprite renders 3D surface normals into camera space (`_normal_sheet.png`) matching the exact pixel layout of `_sheet.png`. Drop both into Godot's `CanvasTexture` (`PointLight2D`) or Unity's `2D Lit Sprite` shader for real-time dynamic 2D lighting.
+
+---
+
+## License
+
+- **This Repository (Docs & Config Examples):** Licensed under the [MIT License](LICENSE).
+- **PolySprite Studio Application:** Proprietary commercial software (not open-source / not MIT-licensed). Governed by the End User License Agreement (`LICENSE.txt`) included with the application on [itch.io](https://polysprite.itch.io/polysprite).
+- **Exported Assets:** All spritesheets, animations, and normal maps you generate with PolySprite Studio are **100% royalty-free** and may be used freely in commercial projects.
 
 ---
 
@@ -132,6 +145,9 @@ PolySprite renders 3D surface normals into camera space (`_normal_sheet.png`) ma
 - **IDEから直接操作（MCP対応）**: Cursor、Claude Desktop、Antigravity、Codex からチャットで指示するだけで、ゲームプロジェクトのフォルダへ直接スプライトシートを出力できます。
 - **2D動的ライティング対応の法線マップ同時出力**: `_sheet.png` とピクセル単位で一致した `_normal_sheet.png` を自動生成し、Godot（`CanvasTexture`）や Unity（`2D Lit Sprites`）ですぐに動的光源を適用できます。
 - **買い切り＆完全ローカル動作**: 月額サブスクや生成クレジット制限なしで、何度でも試作・出力が可能です。出力アセットは商用ゲームでロイヤリティフリーで利用できます。
+
+> **ライセンスに関するご注意:**  
+> このGitHubリポジトリ上のドキュメント・MCP設定例等は **MITライセンス** ですが、**PolySprite Studio アプリ本体はMITライセンス（オープンソース）ではなく、itch.io で配布されている商用プロプライエタリソフトウェア** です（無料体験版あり）。アプリ本体の利用条件は製品同梱の `LICENSE.txt` に準拠します。なお、アプリから出力されたスプライトシート等のアセットは商用利用を含め完全ロイヤリティフリーです。
 
 - **製品版 (itch.io):** https://polysprite.itch.io/polysprite
 - **無料体験版 (Free Demo):** https://polysprite.itch.io/polysprite-free-demo
